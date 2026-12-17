@@ -23,11 +23,10 @@ class PantallaLogin(ttk.Frame):
         interior = tk.Frame(tarjeta, bg="white", padx=44, pady=30)
         interior.pack()
 
-        tk.Label(interior, text="⚽", bg="white", font=("TkDefaultFont", 38)).pack()
-        tk.Label(interior, text=complejo.nombre, bg="white", fg=COLOR["verde"],
-                 font=("TkDefaultFont", 20, "bold")).pack()
-        tk.Label(interior, text="Sistema de reservas de canchas de fútbol 5", bg="white",
-                 fg=COLOR["gris_texto"]).pack(pady=(0, 18))
+        tk.Label(interior, text="Universidad de Belgrano", bg="white", fg=COLOR["verde"],
+                 font=("TkDefaultFont", 22, "bold")).pack()
+        tk.Label(interior, text="Práctica de Laboratorio", bg="white", fg=COLOR["gris_texto"],
+                 font=("TkDefaultFont", 13)).pack(pady=(2, 22))
 
         self.var_usuario, self.var_clave = tk.StringVar(), tk.StringVar()
         tk.Label(interior, text="Usuario", bg="white", anchor="w").pack(fill="x")
