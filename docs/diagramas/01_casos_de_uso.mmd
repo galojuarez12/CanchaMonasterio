@@ -1,0 +1,29 @@
+flowchart LR
+    rec["Recepcionista"]:::actor
+    adm["Administrador<br/>(además de todo lo que<br/>hace el Recepcionista)"]:::actor
+
+    subgraph SIS ["Sistema: El Monasterio del Fútbol"]
+        u1(["Iniciar sesión"]):::uc
+        u2(["Cambiar contraseña"]):::uc
+        u3(["Consultar disponibilidad de turnos"]):::uc
+        u4(["Reservar turno"]):::uc
+        u5(["Modificar reserva"]):::uc
+        u6(["Cancelar reserva"]):::uc
+        u7(["Registrar pago (seña o saldo)"]):::uc
+        u8(["Gestionar clientes"]):::uc
+        u9(["Ver reservas del día"]):::uc
+        u10(["Gestionar canchas"]):::uc
+        u11(["Gestionar tarifas por franja horaria"]):::uc
+        u12(["Ver reportes de ocupación"]):::uc
+        u13(["Ver reportes de ingresos"]):::uc
+        u14(["Exportar reporte a CSV"]):::uc
+    end
+
+    rec --- u1 & u2 & u3 & u4 & u5 & u6 & u7 & u8 & u9
+    u10 & u11 & u12 & u13 & u14 --- adm
+    u4 -. "include" .-> u3
+    u4 -. "extend (si hay seña)" .-> u7
+    u4 -. "extend (cliente nuevo)" .-> u8
+
+    classDef actor fill:#c9a227,stroke:#7a6210,color:#000,font-weight:bold
+    classDef uc fill:#dcefdc,stroke:#1f4d2b,color:#000

@@ -1,0 +1,58 @@
+classDiagram
+    direction TB
+    class Usuario {
+        +int id_usuario
+        +str nombre_usuario
+        +str nombre_completo
+        +str rol
+        +bool activo
+        +es_admin() bool
+    }
+    class Cliente {
+        +int id_cliente
+        +str nombre
+        +str apellido
+        +str dni
+        +str telefono
+        +str email
+        +bool activo
+        +nombre_completo() str
+    }
+    class Cancha {
+        +int id_cancha
+        +str nombre
+        +str tipo_piso
+        +bool techada
+        +bool activa
+        +descripcion() str
+    }
+    class Tarifa {
+        +int id_tarifa
+        +int hora_desde
+        +int hora_hasta
+        +Decimal precio
+    }
+    class Reserva {
+        +int id_reserva
+        +date fecha
+        +int hora_inicio
+        +Decimal precio_total
+        +str estado
+        +str observaciones
+        +Decimal pagado
+        +hora_fin() int
+        +saldo() Decimal
+    }
+    class Pago {
+        +int id_pago
+        +Decimal monto
+        +str tipo
+        +str medio
+        +datetime fecha_pago
+    }
+    Cancha "1" --> "1..*" Tarifa : tiene franjas
+    Cancha "1" --> "0..*" Reserva : se reserva en
+    Cliente "1" --> "0..*" Reserva : realiza
+    Usuario "1" --> "0..*" Reserva : registra
+    Reserva "1" *-- "0..*" Pago : se paga con
+    Usuario "1" --> "0..*" Pago : cobra

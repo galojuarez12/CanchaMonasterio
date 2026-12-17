@@ -1,0 +1,34 @@
+sequenceDiagram
+    autonumber
+    actor R as Recepcionista
+    participant UI as DialogoDetalleReserva
+    participant S as ServicioReservas
+    participant G as reglas
+    participant DB as MySQL
+
+    R->>UI: "Registrar pago" (monto, medio)
+    UI->>S: registrar_pago(id_reserva, monto, medio)
+    S->>DB: START TRANSACTION + SELECT ... FOR UPDATE (bloquea la reserva)
+    DB-->>S: reserva con total pagado
+    alt la reserva está cancelada
+        S->>DB: ROLLBACK
+        S-->>UI: ErrorReglaNegocio
+    else vigente
+        S->>G: validar_monto_pago(monto, saldo)
+        alt monto <= 0 o mayor al saldo
+            G-->>S: error
+            S->>DB: ROLLBACK
+            S-->>UI: aviso "supera el saldo pendiente"
+        else monto válido
+            S->>G: tipo_de_pago(pagado_previo, monto, total)
+            G-->>S: SENA o SALDO
+            S->>DB: INSERT INTO pagos
+            S->>DB: SELECT SUM(monto) FROM pagos
+            S->>G: calcular_estado(total, pagado)
+            G-->>S: SENADA o PAGADA
+            S->>DB: UPDATE reservas SET estado
+            S->>DB: COMMIT
+            S-->>UI: listo
+            UI-->>R: detalle actualizado
+        end
+    end

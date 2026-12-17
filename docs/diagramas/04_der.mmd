@@ -1,0 +1,63 @@
+erDiagram
+    USUARIOS ||--o{ RESERVAS : "registra"
+    USUARIOS ||--o{ PAGOS : "cobra"
+    CLIENTES ||--o{ RESERVAS : "realiza"
+    CANCHAS  ||--o{ RESERVAS : "se reserva en"
+    CANCHAS  ||--|{ TARIFAS  : "tiene"
+    RESERVAS ||--o{ PAGOS    : "recibe"
+
+    USUARIOS {
+        INT id_usuario PK
+        VARCHAR nombre_usuario UK
+        VARCHAR password_hash
+        VARCHAR nombre_completo
+        ENUM rol "ADMIN | RECEPCION"
+        TINYINT activo
+    }
+    CLIENTES {
+        INT id_cliente PK
+        VARCHAR nombre
+        VARCHAR apellido
+        VARCHAR dni UK
+        VARCHAR telefono
+        VARCHAR email
+        DATETIME fecha_alta
+        TINYINT activo
+    }
+    CANCHAS {
+        INT id_cancha PK
+        VARCHAR nombre UK
+        ENUM tipo_piso "SINTETICO | CEMENTO | PARQUET"
+        TINYINT techada
+        TINYINT activa
+    }
+    TARIFAS {
+        INT id_tarifa PK
+        INT id_cancha FK
+        TIME hora_desde "UK con id_cancha"
+        TIME hora_hasta
+        DECIMAL precio
+    }
+    RESERVAS {
+        INT id_reserva PK
+        INT id_cancha FK
+        INT id_cliente FK
+        INT id_usuario FK
+        DATE fecha
+        TIME hora_inicio
+        TIME hora_fin
+        DECIMAL precio_total
+        ENUM estado "PENDIENTE | SENADA | PAGADA | CANCELADA"
+        VARCHAR observaciones
+        DATETIME fecha_creacion
+        TINYINT turno_activo "calculada; UK con cancha, fecha, hora"
+    }
+    PAGOS {
+        INT id_pago PK
+        INT id_reserva FK
+        INT id_usuario FK
+        DECIMAL monto
+        ENUM tipo "SENA | SALDO"
+        ENUM medio "EFECTIVO | TRANSFERENCIA | TARJETA"
+        DATETIME fecha_pago
+    }

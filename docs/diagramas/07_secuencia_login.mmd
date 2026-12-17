@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant L as PantallaLogin
+    participant A as ServicioAuth
+    participant Seg as seguridad
+    participant DB as MySQL
+    participant App as Aplicacion
+
+    U->>L: usuario y contraseña, pulsa "Ingresar"
+    L->>A: iniciar_sesion(usuario, contraseña)
+    A->>DB: SELECT ... FROM usuarios WHERE nombre_usuario = %s
+    DB-->>A: fila (o ninguna)
+    A->>Seg: verificar_password(contraseña, hash guardado)
+    Seg-->>A: verdadero / falso
+    alt datos correctos y usuario activo
+        A-->>L: Sesion(usuario, rol)
+        L->>App: iniciar(sesion)
+        App-->>U: ventana principal con las pestañas del rol
+    else incorrectos
+        A-->>L: ErrorAutenticacion "Usuario o contraseña incorrectos."
+        L-->>U: mensaje (el mismo si falla el usuario o la clave)
+    end

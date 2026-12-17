@@ -1,0 +1,13 @@
+stateDiagram-v2
+    direction LR
+    [*] --> PENDIENTE : crear reserva sin seña
+    [*] --> SENADA : crear con seña parcial
+    [*] --> PAGADA : crear pagando el total
+    PENDIENTE --> SENADA : pago parcial
+    PENDIENTE --> PAGADA : pago del total
+    SENADA --> SENADA : otro pago parcial
+    SENADA --> PAGADA : pago del saldo
+    PENDIENTE --> CANCELADA : cancelar
+    SENADA --> CANCELADA : cancelar
+    PAGADA --> CANCELADA : cancelar
+    CANCELADA --> [*] : el turno vuelve a quedar libre

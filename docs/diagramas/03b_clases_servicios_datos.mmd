@@ -1,0 +1,71 @@
+classDiagram
+    direction TB
+    class Servicios {
+        <<contenedor por sesión>>
+    }
+    class ServicioReservas {
+        +grilla(fecha)
+        +crear(...)
+        +registrar_pago(id, monto, medio)
+        +cancelar(id)
+        +modificar(id, ...)
+    }
+    class ServicioClientes {
+        +buscar()
+        +crear()
+        +actualizar()
+        +dar_de_baja()
+        +historial()
+    }
+    class ServicioCanchas {
+        +listar()
+        +crear()
+        +guardar_tarifa()
+        +dar_de_baja()
+    }
+    class ServicioReportes {
+        +reservas_del_dia()
+        +ocupacion_por_cancha()
+        +ingresos_por_dia()
+        +exportar_csv()
+    }
+    class reglas {
+        <<reglas puras>>
+        +validar_turno_reservable()
+        +calcular_estado()
+        +tipo_de_pago()
+        +validar_monto_pago()
+        +validar_franja()
+        +validar_cliente()
+    }
+    class RepoReservas
+    class RepoClientes
+    class RepoCanchas
+    class RepoPagos
+    class RepoReportes
+    class Base {
+        <<MySQL>>
+        +consultar(sql, params)
+        +insertar(sql, params)
+        +modificar(sql, params)
+        +transaccion()
+    }
+    Servicios *-- ServicioReservas
+    Servicios *-- ServicioClientes
+    Servicios *-- ServicioCanchas
+    Servicios *-- ServicioReportes
+    ServicioReservas ..> reglas
+    ServicioCanchas ..> reglas
+    ServicioClientes ..> reglas
+    ServicioReservas --> RepoReservas
+    ServicioReservas --> RepoCanchas
+    ServicioReservas --> RepoClientes
+    ServicioReservas --> RepoPagos
+    ServicioClientes --> RepoClientes
+    ServicioCanchas --> RepoCanchas
+    ServicioReportes --> RepoReportes
+    RepoReservas --> Base
+    RepoClientes --> Base
+    RepoCanchas --> Base
+    RepoPagos --> Base
+    RepoReportes --> Base

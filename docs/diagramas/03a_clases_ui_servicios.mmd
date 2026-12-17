@@ -1,0 +1,66 @@
+classDiagram
+    direction TB
+    class Aplicacion {
+        <<Tk>>
+        +mostrar_login()
+        +iniciar(sesion)
+    }
+    class VentanaPrincipal {
+        <<ttk.Frame>>
+        +cambiar_password()
+        +cerrar_sesion()
+    }
+    class TabReservas {
+        <<UI>>
+        +refrescar()
+        +abrir_nueva()
+        +abrir_detalle()
+    }
+    class TabClientes {
+        <<UI>>
+        +nuevo()
+        +editar()
+        +baja()
+        +historial()
+    }
+    class TabCanchas {
+        <<UI>>
+        +nueva()
+        +editar()
+        +nueva_tarifa()
+    }
+    class TabReportes {
+        <<UI>>
+        +generar()
+        +exportar()
+    }
+    class Servicios {
+        <<contenedor por sesión>>
+        +sesion
+        +clientes
+        +canchas
+        +reservas
+        +reportes
+    }
+    class Sesion {
+        +usuario
+        +requerir_admin()
+    }
+    class ServicioAuth {
+        +iniciar_sesion()
+        +crear_usuario()
+        +cambiar_password_propia()
+    }
+    Aplicacion --> VentanaPrincipal : muestra
+    Aplicacion --> ServicioAuth : login
+    ServicioAuth ..> Sesion : crea
+    VentanaPrincipal *-- TabReservas
+    VentanaPrincipal *-- TabClientes
+    VentanaPrincipal *-- TabCanchas
+    VentanaPrincipal *-- TabReportes
+    VentanaPrincipal --> Servicios : usa
+    Servicios --> Sesion
+    TabReservas ..> Servicios
+    TabClientes ..> Servicios
+    TabCanchas ..> Servicios
+    TabReportes ..> Servicios

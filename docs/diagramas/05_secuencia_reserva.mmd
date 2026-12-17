@@ -1,0 +1,39 @@
+sequenceDiagram
+    autonumber
+    actor R as Recepcionista
+    participant UI as DialogoNuevaReserva
+    participant S as ServicioReservas
+    participant G as reglas
+    participant Repo as Repositorios
+    participant DB as MySQL
+
+    R->>UI: elige cliente, seña y medio, pulsa "Reservar"
+    UI->>S: crear(cancha, cliente, fecha, hora, seña, medio)
+    S->>G: validar_turno_reservable(fecha, hora, ahora)
+    G-->>S: ok (o ErrorValidacion / ErrorReglaNegocio)
+    S->>Repo: cancha activa, cliente activo, precio_para(cancha, hora)
+    Repo->>DB: SELECT ... (canchas, clientes, tarifas)
+    DB-->>Repo: filas
+    Repo-->>S: precio del turno
+    S->>DB: START TRANSACTION
+    S->>Repo: existe_turno_activo(..., FOR UPDATE)
+    Repo->>DB: SELECT ... FOR UPDATE
+    alt el turno ya está ocupado
+        DB-->>S: fila existente
+        S->>DB: ROLLBACK
+        S-->>UI: ErrorReglaNegocio "Ese turno ya está reservado"
+        UI-->>R: aviso en pantalla
+    else el turno está libre
+        S->>Repo: crear(reserva PENDIENTE)
+        Repo->>DB: INSERT INTO reservas
+        opt seña mayor a cero
+            S->>G: validar_monto_pago / tipo_de_pago
+            S->>Repo: crear(pago) y total_pagado
+            Repo->>DB: INSERT INTO pagos
+            S->>Repo: actualizar_estado(calcular_estado)
+            Repo->>DB: UPDATE reservas SET estado
+        end
+        S->>DB: COMMIT
+        S-->>UI: id de la reserva
+        UI-->>R: cierra el diálogo y la grilla se actualiza
+    end

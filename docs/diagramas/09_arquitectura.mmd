@@ -1,0 +1,18 @@
+flowchart LR
+    subgraph PC ["Computadora del complejo (Python 3)"]
+        direction LR
+        subgraph UI ["Capa de presentación - app/ui (Tkinter)"]
+            ui1["Login · Reservas · Clientes · Canchas · Reportes"]
+        end
+        subgraph SV ["Capa de lógica - app/servicios + app/reglas"]
+            sv1["Reglas de negocio, permisos por rol,<br/>transacciones"]
+        end
+        subgraph RP ["Capa de datos - app/repositorios + app/db.py"]
+            rp1["Consultas SQL parametrizadas"]
+        end
+        UI --> SV --> RP
+    end
+    subgraph SRV ["Servidor MySQL"]
+        bd[("monasterio_futbol<br/>usuarios · clientes · canchas<br/>tarifas · reservas · pagos")]
+    end
+    RP -- "mysql-connector-python<br/>(TCP 3306)" --> bd
