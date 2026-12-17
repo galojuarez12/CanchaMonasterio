@@ -4,3 +4,6 @@
 2026-12-17 16:41:48,460 INFO mysql.connector: package: mysql.connector.plugins
 2026-12-17 16:41:48,460 INFO mysql.connector: plugin_name: caching_sha2_password
 2026-12-17 16:41:48,460 INFO mysql.connector: AUTHENTICATION_PLUGIN_CLASS: MySQLCachingSHA2PasswordAuthPlugin
+2026-12-17 16:50:25,959 INFO mysql.connector: package: mysql.connector.plugins
+2026-12-17 16:50:25,960 INFO mysql.connector: plugin_name: caching_sha2_password
+2026-12-17 16:50:25,960 INFO mysql.connector: AUTHENTICATION_PLUGIN_CLASS: MySQLCachingSHA2PasswordAuthPlugin

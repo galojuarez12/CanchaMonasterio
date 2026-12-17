@@ -8,6 +8,7 @@ from tkinter import filedialog, messagebox, ttk
 from ..errores import ErrorValidacion
 from ..formatos import formatear_fecha, parsear_fecha
 from ..servicios import Servicios
+from .estilos import f
 from .utiles import con_errores
 
 
@@ -52,7 +53,7 @@ class TabReportes(ttk.Frame):
         self.tabla.configure(yscrollcommand=scroll.set)
         self.tabla.pack(side="left", fill="both", expand=True)
         scroll.pack(side="right", fill="y")
-        self.tabla.tag_configure("total", background="#f1e3a6", font=("TkDefaultFont", 10, "bold"))
+        self.tabla.tag_configure("total", background="#ECFDF5", font=f(10, True))
         self.lbl_info = ttk.Label(self, style="Subtitulo.TLabel")
         self.lbl_info.pack(anchor="w", padx=12, pady=(0, 10))
         self._cambio_tipo()

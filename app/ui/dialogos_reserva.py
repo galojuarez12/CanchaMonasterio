@@ -11,7 +11,7 @@ from ..formatos import (
 from ..modelos import ESTADO_CANCELADA, ESTADO_PAGADA, MEDIOS_PAGO, NOMBRES_ESTADO, PAGO_SENA
 from ..servicios import Servicios
 from .dialogos import centrar
-from .estilos import COLOR
+from .estilos import COLOR, f
 from .formularios import MEDIOS, formulario_cliente, formulario_modificar_reserva, formulario_pago
 from .utiles import con_errores, crear_tabla
 
@@ -43,7 +43,9 @@ class DialogoNuevaReserva(tk.Toplevel):
         entrada.bind("<KeyRelease>", lambda e: self._buscar())
         ttk.Button(self, text="+ Nuevo cliente", command=self._nuevo_cliente).grid(row=4, column=1, padx=(8, 0))
         self.lista = tk.Listbox(self, height=6, width=60, exportselection=False, activestyle="none",
-                                selectbackground=COLOR["dorado"], selectforeground="black")
+                                selectbackground=COLOR["verde_suave"], selectforeground=COLOR["verde"],
+                                relief="flat", highlightthickness=1, highlightbackground=COLOR["borde"],
+                                highlightcolor=COLOR["verde_medio"], font=f(10), bg="white")
         self.lista.grid(row=5, column=0, columnspan=2, sticky="we")
 
         pago = ttk.LabelFrame(self, text="Seña (opcional)", padding=8)

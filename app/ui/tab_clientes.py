@@ -35,11 +35,11 @@ class TabClientes(ttk.Frame):
         cuerpo.pack(fill="both", expand=True, padx=12)
         self.tabla = crear_tabla(cuerpo, [("apellido", "Apellido", 160), ("nombre", "Nombre", 150),
                                           ("dni", "DNI", 100), ("telefono", "Teléfono", 130),
-                                          ("email", "Email", 230), ("estado", "Estado", 80)], altura=16)
+                                          ("email", "Email", 230), ("estado", "Estado", 80)], altura=12)
         self.tabla.bind("<Double-1>", lambda e: self.editar())
 
         pie = ttk.Frame(self)
-        pie.pack(fill="x", padx=12, pady=10)
+        pie.pack(side="bottom", fill="x", padx=12, pady=10)
         ttk.Button(pie, text="Editar", command=self.editar).pack(side="left")
         ttk.Button(pie, text="Ver historial de reservas", command=self.historial).pack(side="left", padx=8)
         ttk.Button(pie, text="Dar de baja", style="Peligro.TButton", command=self.baja).pack(side="left")
